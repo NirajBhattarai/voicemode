@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `/voicemode:converse` now stays on the call like a phone conversation: silence no longer ends it, and Claude returns to listening after each task. A new keep-alive Stop hook keeps the turn open while `~/.voicemode/conversation-active` exists; saying "stop" or "goodbye" ends it.
 - `voicemode uninstall` removes VoiceMode from your home directory on macOS and Linux.
   It prints the full plan before it changes anything: `--dry-run` shows it and stops,
   and a real run asks first (or takes `--yes`). It stops and removes VoiceMode's

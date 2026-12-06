@@ -1,0 +1,15 @@
+{
+  "description": "VoiceMode keep-alive: while ~/.voicemode/conversation-active exists, block Claude from ending its turn so the voice conversation keeps listening until the user says stop.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/.claude/scripts/voicemode-keepalive"
+          }
+        ]
+      }
+    ]
+  }
+}

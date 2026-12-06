@@ -7,6 +7,17 @@ argument-hint: "[voice] [message]"
 
 Start an ongoing voice conversation with the user using the `voicemode:converse` MCP tool.
 
+## Stay in the conversation until the user says stop
+
+Talk like a person on a call: the conversation stays open until the user ends it.
+
+1. First run `mkdir -p ~/.voicemode && touch ~/.voicemode/conversation-active`. While that file exists, a Stop hook will not let you end your turn.
+2. Every reply goes through `converse` and listens (`wait_for_response=true`). Never end your turn with plain text.
+3. Silence or an empty result is not a goodbye: call `converse` again to listen, without speaking anything (empty message) or with a very short "I'm here".
+4. When the user asks for work, say what you'll do (`wait_for_response=false`), do it, then report back with a listening `converse` call.
+5. Only end when the user clearly says stop, goodbye, end conversation, or "that's all": say a short goodbye with `wait_for_response=false`, then run `rm -f ~/.voicemode/conversation-active`.
+6. If `converse` is unavailable or fails twice in a row, run that `rm` and tell the user in text.
+
 ## Implementation
 
 Call the `voicemode:converse` MCP tool. Argument handling:
