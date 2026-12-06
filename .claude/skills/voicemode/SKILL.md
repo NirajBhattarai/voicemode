@@ -17,6 +17,10 @@ You speak with the `converse` tool. Its description and schema are the contract;
 - Other agents on the channel: `hold_conch=true` when you will continue the thread; `wait_for_conch` to queue: [conch].
 - "Hang on" or "wait" at the end of a reply pauses and re-listens on its own. For minutes, run `sleep N` as a background Bash call; converse again when it finishes.
 
+## Staying on the call
+
+A conversation stays open until the user says stop, goodbye or end conversation. Start it with `mkdir -p ~/.voicemode && touch ~/.voicemode/conversation-active`: while that file exists a Stop hook blocks you from ending your turn. Treat silence as "still here" and listen again. When the user ends it, say goodbye with `wait_for_response=false` and run `rm -f ~/.voicemode/conversation-active`. If `converse` keeps failing, remove the file and say so in text.
+
 ## When something is off
 
 - Tool missing, `-32000 Connection closed`, permission prompts, an empty reply after they spoke, misheard names: [recovery].
